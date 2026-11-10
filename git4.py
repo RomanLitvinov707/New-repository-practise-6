@@ -132,6 +132,21 @@ def func28():
         print("Неповторяющиеся элементы:", unique.tolist())
 
 
+def func32():
+    global arr
+    if arr is None:
+        print("Массив не создан.")
+        return
+    min_val = np.min(arr)
+    idx = np.unravel_index(np.argmin(arr), arr.shape)
+    i_min, j_min = idx
+    print(f"Минимальный элемент: {min_val} на позиции [{i_min}][{j_min}]")
+    arr = np.delete(arr, i_min, axis=0)
+    arr = np.delete(arr, j_min, axis=1)
+    print("Массив после удаления строки и столбца:")
+    print(arr)
+
+
 def functions_menu():
     while True:
         print("\n--- Выполнение функций ---")
@@ -150,6 +165,8 @@ def functions_menu():
             func24()
         elif choice in ("г", "g", "28"):
             func28()
+        elif choice in ("д", "d", "32"):
+            func32()
         elif choice in ("е", "e", "назад"):
             break
         else:
