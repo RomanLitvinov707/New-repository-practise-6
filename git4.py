@@ -19,6 +19,17 @@ def input_size():
         print("Ошибка: введите целые числа.")
 
 
+def create_menu():
+    while True:
+        print("\n--- Создание массива ---")
+        print("1. Вручную")
+        print("2. Автоматически")
+        print("3. Назад")
+        choice = input("Выберите пункт: ").strip()
+        if choice == "3":
+            break
+
+
 def main():
     "Главная функция программы"
     while True:
@@ -31,7 +42,9 @@ def main():
         choice = input("Выберите пункт: ").strip()
         if choice == "1":
             input_size()
-        if choice == "5":
+        elif choice == "2":
+            create_menu()
+        elif choice == "5":
             print("Программа завершена.")
             break
 
