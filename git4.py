@@ -52,6 +52,16 @@ def auto_input():
     print("Массив создан автоматически.")
 
 
+def view_array():
+    "Просмотр массива"
+    global arr
+    if arr is None:
+        print("Массив ещё не создан.")
+        return
+    print("Текущий массив:")
+    print(arr)
+
+
 def create_menu():
     "Отображение меню создания массива"  
     while True:
@@ -82,6 +92,8 @@ def main():
             input_size()
         elif choice == "2":
             create_menu()
+        elif choice == "3":
+            view_array()
         elif choice == "5":
             print("Программа завершена.")
             break
