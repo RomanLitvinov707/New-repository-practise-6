@@ -103,6 +103,17 @@ def func17():
     print(arr)
 
 
+def func24():
+    global arr
+    if arr is None:
+        print("Массив не создан.")
+        return
+    max_val = np.max(arr)
+    idx = np.unravel_index(np.argmax(arr), arr.shape)
+    print(f"Максимальный элемент: {max_val}")
+    print(f"Строка: {idx[0]}, столбец: {idx[1]}")
+
+
 def functions_menu():
     while True:
         print("\n--- Выполнение функций ---")
@@ -117,6 +128,8 @@ def functions_menu():
             func5()
         elif choice in ("б", "b", "17"):
             func17()
+        elif choice in ("в", "v", "24"):
+            func24()
         elif choice in ("е", "e", "назад"):
             break
         else:
