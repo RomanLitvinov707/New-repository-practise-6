@@ -1,6 +1,9 @@
 '''Практическая работа №4. Вариант 12.'''
 
+import numpy as np
 
+
+arr = None
 rows = 0
 cols = 0
 
@@ -19,7 +22,28 @@ def input_size():
         print("Ошибка: введите целые числа.")
 
 
+def manual_input():
+    "Ввод вручную"
+    global arr, rows, cols
+    if rows == 0 or cols == 0:
+        print("Сначала задайте размер массива.")
+        return
+    temp = np.zeros((rows, cols), dtype=int)
+    print("Введите элементы массива:")
+    for i in range(rows):
+        for j in range(cols):
+            while True:
+                try:
+                    temp[i, j] = int(input(f"Элемент [{i}][{j}]: "))
+                    break
+                except ValueError:
+                    print("Ошибка: введите целое число.")
+    arr = temp
+    print("Массив создан вручную.")
+
+
 def create_menu():
+    "Отображение меню создания массива"  
     while True:
         print("\n--- Создание массива ---")
         print("1. Вручную")
