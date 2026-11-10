@@ -78,6 +78,23 @@ def create_menu():
             break
 
 
+def functions_menu():
+    while True:
+        print("\n--- Выполнение функций ---")
+        print("а) Функция 5: элементы, кратные 5, и их индексы")
+        print("б) Функция 17: сортировка каждого столбца по возрастанию")
+        print("в) Функция 24: номер строки и столбца максимального элемента")
+        print("г) Функция 28: неповторяющиеся элементы")
+        print("д) Функция 32: удалить строку и столбец с минимальным элементом")
+        print("е) Назад")
+        choice = input("Выберите пункт: ").strip().lower()
+        
+        if choice in ("е", "e", "назад"):
+            break
+        else:
+            print("Функция ещё не реализована.")
+
+
 def main():
     "Главная функция программы"
     while True:
@@ -94,6 +111,8 @@ def main():
             create_menu()
         elif choice == "3":
             view_array()
+        elif choice == "4":
+            functions_menu()
         elif choice == "5":
             print("Программа завершена.")
             break
