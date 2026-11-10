@@ -93,6 +93,16 @@ def func5():
         print("Элементов, кратных 5, нет.")
 
 
+def func17():
+    global arr
+    if arr is None:
+        print("Массив не создан.")
+        return
+    arr = np.sort(arr, axis=0)
+    print("Столбцы отсортированы по возрастанию:")
+    print(arr)
+
+
 def functions_menu():
     while True:
         print("\n--- Выполнение функций ---")
@@ -105,6 +115,8 @@ def functions_menu():
         choice = input("Выберите пункт: ").strip().lower()
         if choice in ("а", "a", "5"):
             func5()
+        elif choice in ("б", "b", "17"):
+            func17()
         elif choice in ("е", "e", "назад"):
             break
         else:
