@@ -78,6 +78,21 @@ def create_menu():
             break
 
 
+def func5():
+    global arr
+    if arr is None:
+        print("Массив не создан.")
+        return
+    found = False
+    for i in range(rows):
+        for j in range(cols):
+            if arr[i, j] % 5 == 0:
+                print(f"Элемент {arr[i, j]} на позиции [{i}][{j}]")
+                found = True
+    if not found:
+        print("Элементов, кратных 5, нет.")
+
+
 def functions_menu():
     while True:
         print("\n--- Выполнение функций ---")
@@ -88,8 +103,9 @@ def functions_menu():
         print("д) Функция 32: удалить строку и столбец с минимальным элементом")
         print("е) Назад")
         choice = input("Выберите пункт: ").strip().lower()
-        
-        if choice in ("е", "e", "назад"):
+        if choice in ("а", "a", "5"):
+            func5()
+        elif choice in ("е", "e", "назад"):
             break
         else:
             print("Функция ещё не реализована.")
