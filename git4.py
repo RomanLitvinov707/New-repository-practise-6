@@ -79,6 +79,7 @@ def create_menu():
 
 
 def func5():
+    "Функция 5"
     global arr
     if arr is None:
         print("Массив не создан.")
@@ -94,6 +95,7 @@ def func5():
 
 
 def func17():
+    "Функция 17"
     global arr
     if arr is None:
         print("Массив не создан.")
@@ -104,6 +106,7 @@ def func17():
 
 
 def func24():
+    "Функция 24"
     global arr
     if arr is None:
         print("Массив не создан.")
@@ -112,6 +115,21 @@ def func24():
     idx = np.unravel_index(np.argmax(arr), arr.shape)
     print(f"Максимальный элемент: {max_val}")
     print(f"Строка: {idx[0]}, столбец: {idx[1]}")
+
+
+def func28():
+    "Функция 28"
+    global arr
+    if arr is None:
+        print("Массив не создан.")
+        return
+    flat = arr.flatten()
+    values, counts = np.unique(flat, return_counts=True)
+    unique = values[counts == 1]
+    if len(unique) == 0:
+        print("Неповторяющихся элементов нет.")
+    else:
+        print("Неповторяющиеся элементы:", unique.tolist())
 
 
 def functions_menu():
@@ -130,6 +148,8 @@ def functions_menu():
             func17()
         elif choice in ("в", "v", "24"):
             func24()
+        elif choice in ("г", "g", "28"):
+            func28()
         elif choice in ("е", "e", "назад"):
             break
         else:
