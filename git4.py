@@ -42,6 +42,16 @@ def manual_input():
     print("Массив создан вручную.")
 
 
+def auto_input():
+    "Автоматическое заполнение массива"
+    global arr, rows, cols
+    if rows == 0 or cols == 0:
+        print("Сначала задайте размер массива (пункт 1).")
+        return
+    arr = np.random.randint(0, 101, size=(rows, cols))
+    print("Массив создан автоматически.")
+
+
 def create_menu():
     "Отображение меню создания массива"  
     while True:
@@ -50,7 +60,11 @@ def create_menu():
         print("2. Автоматически")
         print("3. Назад")
         choice = input("Выберите пункт: ").strip()
-        if choice == "3":
+        if choice == "1":
+            manual_input()
+        elif choice == "2":
+            auto_input()
+        elif choice == "3":
             break
 
 
