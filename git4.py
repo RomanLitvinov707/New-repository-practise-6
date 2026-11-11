@@ -3,31 +3,26 @@
 import numpy as np
 
 
-arr = None
-rows = 0
-cols = 0
-
 def input_size():
     "Ввод размера массива"
-    global rows, cols
     try:
         r = int(input("Введите количество строк: "))
         c = int(input("Введите количество столбцов: "))
         if r <= 0 or c <= 0:
             print("Размеры должны быть положительными.")
-            return
-        rows, cols = r, c
-        print(f"Введенный размер массива: {rows}x{cols}")
+            return 0, 0
+        print(f"Введенный размер массива: {r}x{c}")
+        return r, c
     except ValueError:
         print("Ошибка: введите целые числа.")
+        return 0, 0
 
 
-def manual_input():
+def manual_input(rows, cols):
     "Ввод вручную"
-    global arr, rows, cols
     if rows == 0 or cols == 0:
         print("Сначала задайте размер массива.")
-        return
+        return None
     temp = np.zeros((rows, cols), dtype=int)
     print("Введите элементы массива:")
     for i in range(rows):
@@ -38,23 +33,22 @@ def manual_input():
                     break
                 except ValueError:
                     print("Ошибка: введите целое число.")
-    arr = temp
     print("Массив создан вручную.")
+    return temp
 
 
-def auto_input():
+def auto_input(rows, cols):
     "Автоматическое заполнение массива"
-    global arr, rows, cols
     if rows == 0 or cols == 0:
-        print("Сначала задайте размер массива (пункт 1).")
-        return
+        print("Сначала задайте размер массива.")
+        return None
     arr = np.random.randint(0, 101, size=(rows, cols))
     print("Массив создан автоматически.")
+    return arr
 
 
-def view_array():
+def view_array(arr):
     "Просмотр массива"
-    global arr
     if arr is None:
         print("Массив ещё не создан.")
         return
@@ -62,7 +56,7 @@ def view_array():
     print(arr)
 
 
-def create_menu():
+def create_menu(arr, rows, cols):
     "Отображение меню создания массива"  
     while True:
         print("\n--- Создание массива ---")
@@ -71,22 +65,27 @@ def create_menu():
         print("3. Назад")
         choice = input("Выберите пункт: ").strip()
         if choice == "1":
-            manual_input()
+            new_arr = manual_input(rows, cols)
+            if new_arr is not None:
+                arr = new_arr
         elif choice == "2":
-            auto_input()
+            new_arr = auto_input(rows, cols)
+            if new_arr is not None:
+                arr = new_arr
         elif choice == "3":
             break
+    return arr
 
 
-def func5():
+def func5(arr):
     "Функция 5"
-    global arr
     if arr is None:
         print("Массив не создан.")
         return
     found = False
-    for i in range(rows):
-        for j in range(cols):
+    r, c = arr.shape
+    for i in range(r):
+        for j in range(c):
             if arr[i, j] % 5 == 0:
                 print(f"Элемент {arr[i, j]} на позиции [{i}][{j}]")
                 found = True
@@ -94,20 +93,19 @@ def func5():
         print("Элементов, кратных 5, нет.")
 
 
-def func17():
+def func17(arr):
     "Функция 17"
-    global arr
     if arr is None:
         print("Массив не создан.")
-        return
+        return None
     arr = np.sort(arr, axis=0)
     print("Столбцы отсортированы по возрастанию:")
     print(arr)
+    return arr
 
 
-def func24():
+def func24(arr):
     "Функция 24"
-    global arr
     if arr is None:
         print("Массив не создан.")
         return
@@ -117,9 +115,8 @@ def func24():
     print(f"Строка: {idx[0]}, столбец: {idx[1]}")
 
 
-def func28():
+def func28(arr):
     "Функция 28"
-    global arr
     if arr is None:
         print("Массив не создан.")
         return
@@ -132,22 +129,25 @@ def func28():
         print("Неповторяющиеся элементы:", unique.tolist())
 
 
-def func32():
-    global arr
+def func32(arr):
+    "Функция 32"
     if arr is None:
         print("Массив не создан.")
-        return
+        return None
     min_val = np.min(arr)
-    idx = np.unravel_index(np.argmin(arr), arr.shape)
-    i_min, j_min = idx
+    min_pos = np.unravel_index(np.argmin(arr), arr.shape)
+    i_min = int(min_pos[0])
+    j_min = int(min_pos[1])
     print(f"Минимальный элемент: {min_val} на позиции [{i_min}][{j_min}]")
     arr = np.delete(arr, i_min, axis=0)
     arr = np.delete(arr, j_min, axis=1)
     print("Массив после удаления строки и столбца:")
     print(arr)
+    return arr
 
 
-def functions_menu():
+def functions_menu(arr):
+    "Меню функций"
     while True:
         print("\n--- Выполнение функций ---")
         print("а) Функция 5: элементы, кратные 5, и их индексы")
@@ -158,23 +158,27 @@ def functions_menu():
         print("е) Назад")
         choice = input("Выберите пункт: ").strip().lower()
         if choice in ("а", "a", "5"):
-            func5()
+            func5(arr)
         elif choice in ("б", "b", "17"):
-            func17()
+            arr = func17(arr)
         elif choice in ("в", "v", "24"):
-            func24()
+            func24(arr)
         elif choice in ("г", "g", "28"):
-            func28()
+            func28(arr)
         elif choice in ("д", "d", "32"):
-            func32()
+            arr = func32(arr)
         elif choice in ("е", "e", "назад"):
             break
         else:
-            print("Функция ещё не реализована.")
+            print("Неверный выбор.")
+    return arr
 
 
 def main():
     "Главная функция программы"
+    rows = 0
+    cols = 0
+    arr = None
     while True:
         print("\n=== Главное меню ===")
         print("1. Ввод размера массива")
@@ -184,16 +188,17 @@ def main():
         print("5. Выход")
         choice = input("Выберите пункт: ").strip()
         if choice == "1":
-            input_size()
+            rows, cols = input_size()
         elif choice == "2":
-            create_menu()
+            arr = create_menu(arr, rows, cols)
         elif choice == "3":
-            view_array()
+            view_array(arr)
         elif choice == "4":
-            functions_menu()
+            arr = functions_menu(arr)
         elif choice == "5":
             print("Программа завершена.")
             break
+
 
 if __name__ == "__main__":
     main()
